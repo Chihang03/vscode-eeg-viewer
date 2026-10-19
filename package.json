@@ -2,7 +2,7 @@
   "name": "kieran-eeg-viewer",
   "displayName": "Kieran EEG Viewer（脑电查看器）",
   "description": "SSVEP 与 ASSR 脑电波形、trial 导航与联动 PSD。",
-  "version": "0.1.9",
+  "version": "0.1.10",
   "publisher": "chihang03",
   "author": {
     "name": "Kieran Dai"
@@ -115,8 +115,9 @@
     "test": "node --test test/*.test.cjs",
     "check": "node --check src/extension.js && node --check src/adapters.js && node --check media/preferences.js && node --check media/dsp.js && node --check media/app.js && node --check media/worker.js",
     "check:identity": "node scripts/check-identity.cjs",
-    "package": "vsce package --no-dependencies --githubBranch main",
-    "vscode:prepublish": "npm run check && npm run check:identity && npm test"
+    "package": "node -e \"require('fs').mkdirSync('../outputs/vsix', { recursive: true })\" && vsce package --no-dependencies --githubBranch main --out ../outputs/vsix && node scripts/write-checksums.cjs",
+    "vscode:prepublish": "npm run check:release && npm run check && npm run check:identity && npm test",
+    "check:release": "node scripts/check-release.cjs"
   },
   "devDependencies": {
     "@vscode/vsce": "4.0.0"

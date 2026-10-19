@@ -2,13 +2,15 @@
 const fs = require('node:fs');
 const path = require('node:path');
 const crypto = require('node:crypto');
-
+const pkg = require('../package.json');
+const folder = path.resolve(__dirname, '../../outputs/vsix');
+const expected = path.join(folder, `${pkg.name}-${pkg.version}.vsix`);
 const files = process.argv.slice(2);
-if (!files.length) throw new Error('请指定需要校验的 VSIX 文件');
-const lines = files.map(file => {
-  if (!file.endsWith('.vsix')) throw new Error('仅对 VSIX 安装包生成校验值');
+if (!files.length) files.push(expected);
+for (const file of files) {
+  if (path.resolve(file) !== expected) throw new Error('VSIX must use the shared directory and package-name/version filename: ' + expected);
   const hash = crypto.createHash('sha256').update(fs.readFileSync(file)).digest('hex');
-  return `${hash}  ${path.basename(file)}`;
-});
-fs.writeFileSync('SHA256SUMS.txt', lines.join('\n') + '\n');
-console.log(lines.join('\n'));
+  const line = `${hash}  ${path.basename(file)}\n`;
+  fs.writeFileSync(file + '.sha256', line);
+  process.stdout.write(line);
+}

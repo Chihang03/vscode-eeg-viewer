@@ -32,4 +32,8 @@ npm run package
 
 提交应说明问题、用户可见变化和验证结果。不要提交真实 EEG、被试资料、本机绝对路径、访问凭据或本地 VSIX；问题复现优先使用合成数据或匿名化的最小样例。
 
-版本号由 `package.json` 管理，变更写入 `CHANGELOG.md`。发行时创建匹配的 `v<version>` tag；GitHub 工作流会核对版本并发布 VSIX 和 SHA256 校验文件。工作流不包含 VS Code Marketplace 发布。
+版本号由 `package.json` 管理，按 `0.1.9 → 0.1.10 → 0.1.11` 连续递增，并同步 `package-lock.json`、`CHANGELOG.md` 和 `release.md`。交付前核对自上次版本更新后的 Git 提交，避免遗漏功能和修复。
+
+使用 `npm run package`，由同一个入口执行发布一致性检查及既有验证，生成 `../outputs/vsix/kieran-eeg-viewer-<version>.vsix` 和同名 `.vsix.sha256`。VSIX 集中放置，不添加功能后缀；截图和测试记录另存版本目录。具体约定见 [AGENTS.md](AGENTS.md)。
+
+发行时创建匹配的 `v<version>` tag；GitHub 工作流会核对版本并发布 VSIX 和 SHA256 校验文件。工作流不包含 VS Code Marketplace 发布。

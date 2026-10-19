@@ -25,25 +25,27 @@ jobs:
           node-version: 24
           cache: npm
       - run: npm ci --ignore-scripts --no-audit --no-fund
+      - id: metadata
+        name: Read canonical package filename
+        run: node -e 'const p = require("./package.json"); console.log("filename=" + p.name + "-" + p.version + ".vsix"); console.log("artifact=" + p.name + "-" + p.version)' >> "$GITHUB_OUTPUT"
       - name: Verify tag matches package version
         if: startsWith(github.ref, 'refs/tags/')
         run: node -e "const expected = 'v' + require('./package.json').version; if (process.env.GITHUB_REF_NAME !== expected) throw new Error('Tag must match package version ' + expected)"
       - name: Build extension
-        run: npm run package -- --out kieran-eeg-viewer.vsix
-      - name: Generate SHA256 checksum
-        run: node scripts/write-checksums.cjs kieran-eeg-viewer.vsix
+        run: npm run package
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
-          name: kieran-eeg-viewer
+          name: ${{ steps.metadata.outputs.artifact }}
           path: |
-            kieran-eeg-viewer.vsix
-            SHA256SUMS.txt
+            ../outputs/vsix/${{ steps.metadata.outputs.filename }}
+            ../outputs/vsix/${{ steps.metadata.outputs.filename }}.sha256
       - name: Publish preview release on GitHub
         if: startsWith(github.ref, 'refs/tags/')
         env:
           GH_TOKEN: ${{ github.token }}
+          VSIX_PATH: ../outputs/vsix/${{ steps.metadata.outputs.filename }}
         run: |
-          gh release create "$GITHUB_REF_NAME" kieran-eeg-viewer.vsix SHA256SUMS.txt \
+          gh release create "$GITHUB_REF_NAME" "$VSIX_PATH" "$VSIX_PATH.sha256" \
             --repo "$GITHUB_REPOSITORY" \
             --verify-tag --prerelease \
             --title "Kieran EEG Viewer $GITHUB_REF_NAME" \

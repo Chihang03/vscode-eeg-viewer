@@ -12,7 +12,7 @@
 
 用于在 VS Code 中查看 **SSVEP** 和 **ASSR** 的 EEG 波形与 PSD。默认显示三通道平均波形，可切换为分别显示。安装后无需 Python、服务端或额外运行依赖。
 
-从 [GitHub Releases](https://github.com/Chihang03/vscode-eeg-viewer/releases) 下载 `.vsix` 和 `SHA256SUMS.txt`。使用反馈和功能建议请提交到 [Issues](https://github.com/Chihang03/vscode-eeg-viewer/issues)。版本变化见 [CHANGELOG.md](CHANGELOG.md)。
+从 [GitHub Releases](https://github.com/Chihang03/vscode-eeg-viewer/releases) 下载 `.vsix` 和与其同名的 `.vsix.sha256` 校验文件。使用反馈和功能建议请提交到 [Issues](https://github.com/Chihang03/vscode-eeg-viewer/issues)。版本变化见 [CHANGELOG.md](CHANGELOG.md)。
 
 ## 查看文件
 
@@ -147,7 +147,7 @@ npm run check:identity
 npm run package
 ```
 
-`@vscode/vsce` 是开发依赖，不随插件分发。`package-lock.json` 固定构建依赖，打包前会自动运行语法、产品身份和核心测试。开发约定见 [CONTRIBUTING.md](CONTRIBUTING.md)，安全反馈见 [SECURITY.md](SECURITY.md)，Logo 说明见 [品牌资产](assets/README.md)。GitHub tag 发布仅生成 GitHub Release，不会发布到 VS Code Marketplace。
+`@vscode/vsce` 是开发依赖，不随插件分发。`package-lock.json` 固定构建依赖，打包前会自动运行版本一致性、语法、产品身份和核心测试。安装包统一输出为 `../outputs/vsix/kieran-eeg-viewer-<version>.vsix`，同目录生成 `.vsix.sha256`，截图与验证记录另存版本目录；使用连续版本号，不添加功能后缀。发布约定见 [AGENTS.md](AGENTS.md)。开发约定见 [CONTRIBUTING.md](CONTRIBUTING.md)，安全反馈见 [SECURITY.md](SECURITY.md)，Logo 说明见 [品牌资产](assets/README.md)。GitHub tag 发布仅生成 GitHub Release，不会发布到 VS Code Marketplace。
 
 可选开发验证依赖 NumPy / SciPy，用户运行插件不需要这些依赖：
 

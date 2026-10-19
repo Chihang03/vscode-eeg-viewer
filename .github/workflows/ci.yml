@@ -26,6 +26,7 @@ jobs:
           node-version: 24
           cache: npm
       - run: npm ci --ignore-scripts --no-audit --no-fund
+      - run: npm run check:release
       - run: npm run check
       - run: npm run check:identity
       - run: npm test
